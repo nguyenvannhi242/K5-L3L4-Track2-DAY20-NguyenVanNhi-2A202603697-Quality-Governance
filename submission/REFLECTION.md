@@ -1,0 +1,7 @@
+# Phản tư kỹ thuật
+
+| Nội dung | Ghi nhận |
+|---|---|
+| Một quyết định kỹ thuật đã đổi sau phép kiểm. Ghi tên phép kiểm và thay đổi. | Phép kiểm `test_customers_contract_labels` (CP5): ban đầu tôi gán `segment` là `public`. Sau khi đối chiếu bảng nhãn trong `docs/POLICY.md` và phép kiểm, tôi đổi thành `internal` vì đây là thuộc tính kinh doanh, có thể góp phần thu hẹp nhóm khách khi ghép với `region`. Ở CP1, tôi cũng đổi điều kiện thiếu ledger của Q01 sang `l.order_id IS NULL` để bắt đúng trường hợp không ghép được dòng nào. |
+| Một giới hạn còn lại và tình huống ảnh hưởng đến kết quả. | Bộ che dữ liệu dựa vào regex: một CCCD hoặc số điện thoại viết khác định dạng trong `delivery_note` có thể bị cả detector lẫn bộ che bỏ sót và lộ qua view, dù `results/pii.json` đạt TP=78, FP=0, FN=0 trên bộ công khai. Coverage lineage cũng chỉ đáng tin khi mọi job phát đủ sự kiện START/COMPLETE; thiếu sự kiện ingest thì từ nguồn chỉ kết luận được `POSSIBLE_IMPACT`. |
+| Mức dùng AI theo RULES, công cụ và phần đã dùng nếu có, cùng cách tự kiểm. | Có dùng AI (Claude Code) để giải thích khái niệm và tài liệu, ra câu hỏi trắc nghiệm cho từng checkpoint, sinh mã từ các đáp án tôi chọn, và hỗ trợ biên tập, rút gọn báo cáo từ nội dung tôi viết. Nhãn phân loại, thời hạn giữ quarantine 30 ngày và các đề xuất trong báo cáo do tôi quyết định. Tôi tự kiểm bằng `python run.py check CP1`–`CP5`, `python run.py all`, `python evaluate.py` (D 85/85) và đối chiếu từng số liệu trong báo cáo với các tệp trong `results/`. |
